@@ -1,5 +1,3 @@
-"""Thin wrapper around SWI-Prolog so the rest of the code doesn't care
-whether janus_swi or pyswip is installed."""
 from pathlib import Path
 
 
@@ -19,13 +17,11 @@ class PrologEngine:
             self.backend = "pyswip"
 
     def ask(self, query):
-        """Yes/no query. Returns True or False. Raises on a Prolog error."""
         if self._janus:
             return bool(self._janus.query_once(query)["truth"])
         return bool(list(self._prolog.query(query, maxresult=1)))
 
     def find(self, query, var):
-        """All values of `var` that make `query` true, sorted and de-duplicated."""
         if self._janus:
             sols = self._janus.query(query)
         else:

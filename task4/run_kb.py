@@ -1,8 +1,3 @@
-"""Run the same queries as queries.pl, but from Python.
-
-Uses janus_swi (SWI-Prolog's official Python bridge). Falls back to pyswip
-if janus isn't available.
-"""
 from pathlib import Path
 
 KB = str(Path(__file__).with_name("courses.pl"))
@@ -13,11 +8,9 @@ try:
     janus.consult(KB)
 
     def ask(goal):
-        """True/False for a yes-or-no query."""
         return janus.query_once(goal)["truth"]
 
     def all_answers(goal, var):
-        """Every value of `var` that makes `goal` true (sorted, no duplicates)."""
         return sorted({sol[var] for sol in janus.query(goal)})
 
     backend = "janus_swi"

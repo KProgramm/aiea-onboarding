@@ -1,19 +1,3 @@
-"""Logic-LM (Pan et al., EMNLP Findings 2023) reimplemented on my course KB.
-
-Pipeline, same as the paper:
-  1. Problem Formulator  - LLM translates the English question into a Prolog query
-  2. Symbolic Reasoner   - SWI-Prolog runs the query on the KB (deterministic)
-  3. Self-Refiner        - if Prolog throws an error, send the error back to the LLM to fix
-  4. Result Interpreter  - turn Prolog's output into an answer (rule-based here)
-
-Also runs a baseline: the LLM answers the question directly from the KB text,
-so I can compare "LLM alone" vs "LLM + solver".
-
-Usage:
-  export GEMINI_API_KEY=...        # from aistudio.google.com/apikey
-  python logic_lm.py               # run on questions.json
-  python logic_lm.py --mock        # no API key: uses the gold queries, tests the pipeline
-"""
 import argparse
 import json
 import os
@@ -29,10 +13,10 @@ MAX_REFINE_ROUNDS = 3
 
 FORMULATOR_PROMPT = """You translate English questions into SWI-Prolog queries over this knowledge base.
 
-### Knowledge base
+Knowledge base:
 {kb}
 
-### Instructions
+Instructions:
 - Use ONLY predicates that are defined in the knowledge base.
 - Course codes and student names are lowercase atoms, e.g. cse101, maya.
 - Variables start with an uppercase letter.
@@ -40,14 +24,14 @@ FORMULATOR_PROMPT = """You translate English questions into SWI-Prolog queries o
 - If the question is yes/no, set "type" to "yes_no".
 - If the question asks for a list of things, set "type" to "find" and name the variable to collect.
 
-### Examples
+Examples:
 Question: Has Krish completed CSE 30?
 {{"type": "yes_no", "query": "completed(krish, cse30)"}}
 
 Question: Which courses directly require CSE 20?
 {{"type": "find", "query": "prereq(C, cse20)", "variable": "C"}}
 
-### Your turn
+Your turn:
 Question: {question}
 Respond with JSON only."""
 
@@ -70,15 +54,13 @@ Question: {question}
 Respond with JSON only."""
 
 
-# ---------------------------------------------------------------- LLM layer
 class GeminiLLM:
     def __init__(self, model=None):
         from google import genai
-        self.client = genai.Client()  # reads GEMINI_API_KEY from the environment
+        self.client = genai.Client()
         self.model = model or os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
 
     def chat(self, messages):
-        """messages: list of {"role": "user"|"model", "text": str}. Returns JSON dict."""
         from google.genai import types
         contents = [types.Content(role=m["role"], parts=[types.Part(text=m["text"])])
                     for m in messages]
@@ -91,7 +73,7 @@ class GeminiLLM:
                         temperature=0, response_mime_type="application/json"),
                 )
                 return parse_json(resp.text)
-            except Exception as e:  # rate limits (429) or overloaded model (503): wait and retry
+            except Exception as e:
                 if any(code in str(e) for code in ("429", "RESOURCE_EXHAUSTED", "503", "UNAVAILABLE")):
                     print(f"   (Gemini busy, retrying in {15 * (attempt + 1)}s...)")
                     time.sleep(15 * (attempt + 1))
@@ -101,8 +83,6 @@ class GeminiLLM:
 
 
 class MockLLM:
-    """Pretends to be the LLM by returning the gold query. Used to test the pipeline
-    without an API key. Breaks the first query on purpose to exercise self-refinement."""
     def __init__(self, questions):
         self.gold = {q["question"]: q["gold"] for q in questions}
         self.broke_once = False
@@ -113,9 +93,9 @@ class MockLLM:
             or re.findall(r"Question: (.*)", first)
         question = q.group(1) if hasattr(q, "group") else q[-1]
         gold = dict(self.gold[question.strip()])
-        if first.startswith("Here is a Prolog"):            # baseline call
+        if first.startswith("Here is a Prolog"):
             return {"answer": "unknown"}
-        if not self.broke_once and len(messages) == 1:      # simulate a bad translation
+        if not self.broke_once and len(messages) == 1:
             self.broke_once = True
             gold["query"] = gold["query"].replace("can_take", "can_enroll")
         return gold
@@ -127,9 +107,7 @@ def parse_json(text):
     return json.loads(text)
 
 
-# ------------------------------------------------------------ Logic-LM stages
 def run_query(engine, form):
-    """Symbolic Reasoner: execute the formulation. Returns (answer, error)."""
     query = form["query"].strip().rstrip(".")
     try:
         if form["type"] == "yes_no":
@@ -143,15 +121,15 @@ def logic_lm(question, llm, engine, kb_text):
     trace = []
     messages = [{"role": "user",
                  "text": FORMULATOR_PROMPT.format(kb=kb_text, question=question)}]
-    form = llm.chat(messages)                                  # 1. formulate
+    form = llm.chat(messages)
     for round_ in range(MAX_REFINE_ROUNDS + 1):
-        answer, error = run_query(engine, form)               # 2. reason
+        answer, error = run_query(engine, form)
         trace.append({"round": round_, "formulation": form, "error": error})
         if error is None:
-            return interpret(answer), trace                    # 4. interpret
+            return interpret(answer), trace
         if round_ == MAX_REFINE_ROUNDS:
             break
-        messages += [{"role": "model", "text": json.dumps(form)},  # 3. self-refine
+        messages += [{"role": "model", "text": json.dumps(form)},
                      {"role": "user", "text": REFINE_PROMPT.format(
                          question=question, query=form.get("query"), error=error)}]
         form = llm.chat(messages)
@@ -159,7 +137,6 @@ def logic_lm(question, llm, engine, kb_text):
 
 
 def interpret(answer):
-    """Result Interpreter (rule-based, like the paper uses for most datasets)."""
     return answer if isinstance(answer, str) else sorted(answer)
 
 
@@ -172,7 +149,6 @@ def baseline(question, llm, kb_text):
     return str(ans).lower()
 
 
-# ----------------------------------------------------------------- main
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--mock", action="store_true", help="test the pipeline without an API key")
@@ -204,7 +180,7 @@ def main():
         results.append({"question": q["question"], "gold": gold_answer,
                         "logic_lm": ll_answer, "baseline": base_answer, "trace": trace})
         if not args.mock:
-            time.sleep(4)  # stay under the free-tier requests-per-minute limit
+            time.sleep(4)
 
     n = len(questions)
     print(f"Logic-LM accuracy:  {ll_correct}/{n}")
