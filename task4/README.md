@@ -1,24 +1,24 @@
-# Task 4: Build Your Own KB
+# Task 4 - Build your own KB
 
-A small Prolog knowledge base of UCSC CSE courses, prerequisites, and what students have completed.
+My knowledge base is about UCSC CSE classes. It has which courses need which prerequisites and which classes two students (me and a made up student, maya) have taken.
 
-- `courses.pl`: the KB (20 facts, 4 rules)
-- `queries.pl`: runs the test queries in SWI-Prolog
-- `run_kb.py`: runs the same queries from Python through `janus_swi`
+Files:
+- courses.pl is the knowledge base (20 facts and 4 rules)
+- queries.pl runs some test queries in Prolog
+- run_kb.py runs the same queries from Python using janus_swi
 
-## Run
+To run it:
 
-```bash
-swipl queries.pl          # Prolog
+```
+swipl queries.pl
 pip install janus-swi
-python run_kb.py          # Python, should print the same results
+python3 run_kb.py
 ```
 
-## Rules
+Both should print the same results.
 
-| Rule | Meaning |
-|---|---|
-| `requires(C, P)` | C needs P, directly or through a chain of prerequisites (recursive) |
-| `missing_prereq(S, C, P)` | student S hasn't completed direct prerequisite P of C |
-| `can_take(S, C)` | S has every direct prerequisite of C and hasn't taken C yet |
-| `intro_course(C)` | C has no prerequisites |
+The rules:
+- requires(C, P) means course C needs P, either directly or through a chain of prereqs
+- missing_prereq(S, C, P) means student S hasn't taken prereq P for course C
+- can_take(S, C) means S has all the prereqs for C and hasn't taken C yet
+- intro_course(C) means C has no prereqs

@@ -1,34 +1,32 @@
-# Task 5: Logic-LM on my course KB
+# Task 5 - Logic-LM
 
-Reimplementation of **Logic-LM** (Pan et al., *Findings of EMNLP 2023*) using Gemini and SWI-Prolog,
-tested on the course prerequisite KB from Task 4.
+This is my version of Logic-LM (Pan et al., 2023) using Gemini and SWI-Prolog. I tested it on my course KB from Task 4.
 
-| Logic-LM stage | Here |
-|---|---|
-| Problem Formulator | Gemini turns the English question into a Prolog query (JSON: type, query, variable) |
-| Symbolic Reasoner | SWI-Prolog runs the query on `courses.pl` |
-| Self-Refiner | If Prolog throws an error, the error is sent back to Gemini to fix (up to 3 rounds) |
-| Result Interpreter | Rule-based: yes/no or a sorted list |
+How it works:
+- Gemini takes an English question and turns it into a Prolog query
+- Prolog runs the query on courses.pl
+- If Prolog gives an error, the error gets sent back to Gemini to fix (up to 3 tries)
+- The answer is either yes/no or a list
 
-A **baseline** (Gemini answering directly from the KB text, no solver) runs on the same questions for comparison.
+I also had Gemini answer the same questions by itself with no Prolog so I could compare the two.
 
-## Files
-- `logic_lm.py`: the pipeline + evaluation
-- `prolog_engine.py`: small wrapper around janus_swi (falls back to pyswip)
-- `courses.pl`: Task 4 KB, plus a `student/1` rule (see below)
-- `questions.json`: 10 English questions with gold Prolog queries
-- `results.json`: output from my run
+Files:
+- logic_lm.py runs everything and prints the accuracy
+- prolog_engine.py connects Python to Prolog
+- courses.pl is my KB from Task 4 with one fix (explained below)
+- questions.json has the 10 test questions and the right query for each one
+- results.json is the output from my run
 
-## Run
-```bash
+To run it:
+
+```
 pip install google-genai janus-swi
 export GEMINI_API_KEY=your_key_here
-python logic_lm.py           # real run with Gemini
-python logic_lm.py --mock    # no API key, tests the pipeline using the gold queries
+python3 logic_lm.py
 ```
-Set `GEMINI_MODEL` to change the model (default `gemini-3.5-flash-lite`).
 
-## KB fix found during this task
-`can_take(S, cse101)` returned an unbound variable instead of `krish`. Prolog's `\+` (negation as failure)
-doesn't work right when its variable isn't bound yet. Adding `student(S)` as the first goal of `can_take`
-binds S before the negations run.
+You can also run `python3 logic_lm.py --mock` to test it without an API key.
+
+My results: Logic-LM got 10/10 and Gemini by itself got 8/10.
+
+One bug I found: asking `can_take(S, cse101)` gave back a random variable instead of krish. This happens because `\+` doesn't work right if the variable doesn't have a value yet. I fixed it by adding `student(S)` at the start of the can_take rule so S gets a value first.
