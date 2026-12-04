@@ -1,0 +1,207 @@
+[
+  {
+    "question": "Can Maya take CSE 30 right now?",
+    "gold": "yes",
+    "logic_lm": "yes",
+    "baseline": "unknown",
+    "trace": [
+      {
+        "round": 0,
+        "formulation": {
+          "type": "yes_no",
+          "query": "can_enroll(maya, cse30)"
+        },
+        "error": "PrologError: janus:py_call/4: Unknown procedure: can_enroll/2"
+      },
+      {
+        "round": 1,
+        "formulation": {
+          "type": "yes_no",
+          "query": "can_take(maya, cse30)"
+        },
+        "error": null
+      }
+    ]
+  },
+  {
+    "question": "Can Krish take CSE 120?",
+    "gold": "no",
+    "logic_lm": "no",
+    "baseline": "unknown",
+    "trace": [
+      {
+        "round": 0,
+        "formulation": {
+          "type": "yes_no",
+          "query": "can_take(krish, cse120)"
+        },
+        "error": null
+      }
+    ]
+  },
+  {
+    "question": "Which courses can Krish take now?",
+    "gold": [
+      "cse101"
+    ],
+    "logic_lm": [
+      "cse101"
+    ],
+    "baseline": "unknown",
+    "trace": [
+      {
+        "round": 0,
+        "formulation": {
+          "type": "find",
+          "query": "can_take(krish, C)",
+          "variable": "C"
+        },
+        "error": null
+      }
+    ]
+  },
+  {
+    "question": "What does Maya still need before she can take CSE 101?",
+    "gold": [
+      "cse12",
+      "cse30"
+    ],
+    "logic_lm": [
+      "cse12",
+      "cse30"
+    ],
+    "baseline": "unknown",
+    "trace": [
+      {
+        "round": 0,
+        "formulation": {
+          "type": "find",
+          "query": "missing_prereq(maya, cse101, P)",
+          "variable": "P"
+        },
+        "error": null
+      }
+    ]
+  },
+  {
+    "question": "Does CSE 130 eventually require CSE 20?",
+    "gold": "yes",
+    "logic_lm": "yes",
+    "baseline": "unknown",
+    "trace": [
+      {
+        "round": 0,
+        "formulation": {
+          "type": "yes_no",
+          "query": "requires(cse130, cse20)"
+        },
+        "error": null
+      }
+    ]
+  },
+  {
+    "question": "List every course that CSE 120 depends on, directly or indirectly.",
+    "gold": [
+      "cse101",
+      "cse12",
+      "cse16",
+      "cse20",
+      "cse30"
+    ],
+    "logic_lm": [
+      "cse101",
+      "cse12",
+      "cse16",
+      "cse20",
+      "cse30"
+    ],
+    "baseline": "unknown",
+    "trace": [
+      {
+        "round": 0,
+        "formulation": {
+          "type": "find",
+          "query": "requires(cse120, P)",
+          "variable": "P"
+        },
+        "error": null
+      }
+    ]
+  },
+  {
+    "question": "Which courses have no prerequisites?",
+    "gold": [
+      "cse16",
+      "cse20"
+    ],
+    "logic_lm": [
+      "cse16",
+      "cse20"
+    ],
+    "baseline": "unknown",
+    "trace": [
+      {
+        "round": 0,
+        "formulation": {
+          "type": "find",
+          "query": "intro_course(C)",
+          "variable": "C"
+        },
+        "error": null
+      }
+    ]
+  },
+  {
+    "question": "Has Maya completed CSE 12?",
+    "gold": "no",
+    "logic_lm": "no",
+    "baseline": "unknown",
+    "trace": [
+      {
+        "round": 0,
+        "formulation": {
+          "type": "yes_no",
+          "query": "completed(maya, cse12)"
+        },
+        "error": null
+      }
+    ]
+  },
+  {
+    "question": "Is CSE 16 a direct prerequisite of CSE 101?",
+    "gold": "yes",
+    "logic_lm": "yes",
+    "baseline": "unknown",
+    "trace": [
+      {
+        "round": 0,
+        "formulation": {
+          "type": "yes_no",
+          "query": "prereq(cse101, cse16)"
+        },
+        "error": null
+      }
+    ]
+  },
+  {
+    "question": "Which students can take CSE 101?",
+    "gold": [
+      "krish"
+    ],
+    "logic_lm": [
+      "krish"
+    ],
+    "baseline": "unknown",
+    "trace": [
+      {
+        "round": 0,
+        "formulation": {
+          "type": "find",
+          "query": "can_take(S, cse101)",
+          "variable": "S"
+        },
+        "error": null
+      }
+    ]
+  }
+]
