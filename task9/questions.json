@@ -1,0 +1,55 @@
+[
+  {
+    "question": "Can Maya take CSE 30 right now?",
+    "goal": "can_take(maya, cse30)",
+    "expected": true
+  },
+  {
+    "question": "Can Krish take CSE 120?",
+    "goal": "can_take(krish, cse120)",
+    "expected": false
+  },
+  {
+    "question": "Can Krish take CSE 101?",
+    "goal": "can_take(krish, cse101)",
+    "expected": true,
+    "bad_first": "eligible(krish, cse101)"
+  },
+  {
+    "question": "Does CSE 130 eventually require CSE 20?",
+    "goal": "requires(cse130, cse20)",
+    "expected": true
+  },
+  {
+    "question": "Does CSE 20 require CSE 130?",
+    "goal": "requires(cse20, cse130)",
+    "expected": false
+  },
+  {
+    "question": "Is Maya missing CSE 12 for CSE 101?",
+    "goal": "missing_prereq(maya, cse101, cse12)",
+    "expected": true
+  },
+  {
+    "question": "Has Maya completed CSE 12?",
+    "goal": "completed(maya, cse12)",
+    "expected": false,
+    "judge_no": "facts about what maya has completed"
+  },
+  {
+    "question": "Is CSE 16 an intro course with no prerequisites?",
+    "goal": "intro_course(cse16)",
+    "expected": true
+  },
+  {
+    "question": "Is CSE 101 an intro course?",
+    "goal": "intro_course(cse101)",
+    "expected": false
+  },
+  {
+    "question": "Can Maya take CSE 101?",
+    "goal": "can_take(maya, cse101)",
+    "expected": false,
+    "judge_no": "the prerequisites of cse101 and what maya has completed"
+  }
+]

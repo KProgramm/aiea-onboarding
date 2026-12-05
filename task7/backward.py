@@ -1,4 +1,3 @@
-import itertools
 import re
 import sys
 
@@ -79,11 +78,13 @@ def unify_args(xs, ys, theta):
     return theta
 
 
-counter = itertools.count()
+rename_count = 0
 
 
 def rename(rule):
-    n = next(counter)
+    global rename_count
+    rename_count += 1
+    n = rename_count
     head, body = rule
     def fix(atom):
         neg, pred, args = atom

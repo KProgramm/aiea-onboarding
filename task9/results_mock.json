@@ -1,0 +1,318 @@
+[
+  {
+    "question": "Can Maya take CSE 30 right now?",
+    "path": [
+      "retrieve",
+      "judge",
+      "formulate",
+      "check",
+      "reason"
+    ],
+    "reasoning": "use the matching rule",
+    "tries": [
+      [
+        "can_take(maya, cse30)",
+        null
+      ]
+    ],
+    "result": true,
+    "trace": [
+      "can_take(maya, cse30)",
+      [
+        [
+          "student(maya)",
+          [
+            [
+              "completed(maya, cse20)",
+              []
+            ]
+          ]
+        ],
+        [
+          "course(cse30)",
+          []
+        ],
+        [
+          "not completed(maya, cse30)",
+          []
+        ],
+        [
+          "not missing_prereq(maya, cse30, _)",
+          []
+        ]
+      ]
+    ]
+  },
+  {
+    "question": "Can Krish take CSE 120?",
+    "path": [
+      "retrieve",
+      "judge",
+      "formulate",
+      "check",
+      "reason"
+    ],
+    "reasoning": "use the matching rule",
+    "tries": [
+      [
+        "can_take(krish, cse120)",
+        null
+      ]
+    ],
+    "result": false,
+    "trace": [
+      "could not prove can_take(krish, cse120)",
+      "  rule failed at: not missing_prereq(krish, cse120, _)"
+    ]
+  },
+  {
+    "question": "Can Krish take CSE 101?",
+    "path": [
+      "retrieve",
+      "judge",
+      "formulate",
+      "check",
+      "formulate",
+      "check",
+      "reason"
+    ],
+    "reasoning": "use the matching rule",
+    "tries": [
+      [
+        "eligible(krish, cse101)",
+        "unknown predicate eligible"
+      ],
+      [
+        "can_take(krish, cse101)",
+        null
+      ]
+    ],
+    "result": true,
+    "trace": [
+      "can_take(krish, cse101)",
+      [
+        [
+          "student(krish)",
+          [
+            [
+              "completed(krish, cse20)",
+              []
+            ]
+          ]
+        ],
+        [
+          "course(cse101)",
+          []
+        ],
+        [
+          "not completed(krish, cse101)",
+          []
+        ],
+        [
+          "not missing_prereq(krish, cse101, _)",
+          []
+        ]
+      ]
+    ]
+  },
+  {
+    "question": "Does CSE 130 eventually require CSE 20?",
+    "path": [
+      "retrieve",
+      "judge",
+      "formulate",
+      "check",
+      "reason"
+    ],
+    "reasoning": "use the matching rule",
+    "tries": [
+      [
+        "requires(cse130, cse20)",
+        null
+      ]
+    ],
+    "result": true,
+    "trace": [
+      "requires(cse130, cse20)",
+      [
+        [
+          "prereq(cse130, cse101)",
+          []
+        ],
+        [
+          "requires(cse101, cse20)",
+          [
+            [
+              "prereq(cse101, cse30)",
+              []
+            ],
+            [
+              "requires(cse30, cse20)",
+              [
+                [
+                  "prereq(cse30, cse20)",
+                  []
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "question": "Does CSE 20 require CSE 130?",
+    "path": [
+      "retrieve",
+      "judge",
+      "formulate",
+      "check",
+      "reason"
+    ],
+    "reasoning": "use the matching rule",
+    "tries": [
+      [
+        "requires(cse20, cse130)",
+        null
+      ]
+    ],
+    "result": false,
+    "trace": [
+      "could not prove requires(cse20, cse130)",
+      "  rule failed at: prereq(cse20, cse130)",
+      "  rule failed at: prereq(cse20, _)"
+    ]
+  },
+  {
+    "question": "Is Maya missing CSE 12 for CSE 101?",
+    "path": [
+      "retrieve",
+      "judge",
+      "formulate",
+      "check",
+      "reason"
+    ],
+    "reasoning": "use the matching rule",
+    "tries": [
+      [
+        "missing_prereq(maya, cse101, cse12)",
+        null
+      ]
+    ],
+    "result": true,
+    "trace": [
+      "missing_prereq(maya, cse101, cse12)",
+      [
+        [
+          "prereq(cse101, cse12)",
+          []
+        ],
+        [
+          "not completed(maya, cse12)",
+          []
+        ]
+      ]
+    ]
+  },
+  {
+    "question": "Has Maya completed CSE 12?",
+    "path": [
+      "retrieve",
+      "judge",
+      "retrieve",
+      "judge",
+      "formulate",
+      "check",
+      "reason"
+    ],
+    "reasoning": "use the matching rule",
+    "tries": [
+      [
+        "completed(maya, cse12)",
+        null
+      ]
+    ],
+    "result": false,
+    "trace": [
+      "could not prove completed(maya, cse12)",
+      "  no matching fact"
+    ]
+  },
+  {
+    "question": "Is CSE 16 an intro course with no prerequisites?",
+    "path": [
+      "retrieve",
+      "judge",
+      "formulate",
+      "check",
+      "reason"
+    ],
+    "reasoning": "use the matching rule",
+    "tries": [
+      [
+        "intro_course(cse16)",
+        null
+      ]
+    ],
+    "result": true,
+    "trace": [
+      "intro_course(cse16)",
+      [
+        [
+          "course(cse16)",
+          []
+        ],
+        [
+          "not prereq(cse16, _)",
+          []
+        ]
+      ]
+    ]
+  },
+  {
+    "question": "Is CSE 101 an intro course?",
+    "path": [
+      "retrieve",
+      "judge",
+      "formulate",
+      "check",
+      "reason"
+    ],
+    "reasoning": "use the matching rule",
+    "tries": [
+      [
+        "intro_course(cse101)",
+        null
+      ]
+    ],
+    "result": false,
+    "trace": [
+      "could not prove intro_course(cse101)",
+      "  rule failed at: not prereq(cse101, _)"
+    ]
+  },
+  {
+    "question": "Can Maya take CSE 101?",
+    "path": [
+      "retrieve",
+      "judge",
+      "retrieve",
+      "judge",
+      "formulate",
+      "check",
+      "reason"
+    ],
+    "reasoning": "use the matching rule",
+    "tries": [
+      [
+        "can_take(maya, cse101)",
+        null
+      ]
+    ],
+    "result": false,
+    "trace": [
+      "could not prove can_take(maya, cse101)",
+      "  rule failed at: not missing_prereq(maya, cse101, _)"
+    ]
+  }
+]

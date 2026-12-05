@@ -1,0 +1,308 @@
+[
+  {
+    "question": "Can Maya take CSE 30 right now?",
+    "path": [
+      "retrieve",
+      "judge",
+      "formulate",
+      "check",
+      "reason"
+    ],
+    "reasoning": "To check if maya can take cse30, we evaluate the predicate can_take(maya, cse30) using the rules in the context.",
+    "tries": [
+      [
+        "can_take(maya, cse30)",
+        null
+      ]
+    ],
+    "result": true,
+    "trace": [
+      "can_take(maya, cse30)",
+      [
+        [
+          "student(maya)",
+          [
+            [
+              "completed(maya, cse20)",
+              []
+            ]
+          ]
+        ],
+        [
+          "course(cse30)",
+          []
+        ],
+        [
+          "not completed(maya, cse30)",
+          []
+        ],
+        [
+          "not missing_prereq(maya, cse30, _)",
+          []
+        ]
+      ]
+    ]
+  },
+  {
+    "question": "Can Krish take CSE 120?",
+    "path": [
+      "retrieve",
+      "judge",
+      "formulate",
+      "check",
+      "reason"
+    ],
+    "reasoning": "To determine if krish can take cse120, we check the predicate can_take(krish, cse120) based on the context rules.",
+    "tries": [
+      [
+        "can_take(krish, cse120)",
+        null
+      ]
+    ],
+    "result": false,
+    "trace": [
+      "could not prove can_take(krish, cse120)",
+      "  rule failed at: not missing_prereq(krish, cse120, _)"
+    ]
+  },
+  {
+    "question": "Can Krish take CSE 101?",
+    "path": [
+      "retrieve",
+      "judge",
+      "formulate",
+      "check",
+      "reason"
+    ],
+    "reasoning": "To check if krish can take cse101, we use the rule can_take(S, C) with S = krish and C = cse101.",
+    "tries": [
+      [
+        "can_take(krish, cse101)",
+        null
+      ]
+    ],
+    "result": true,
+    "trace": [
+      "can_take(krish, cse101)",
+      [
+        [
+          "student(krish)",
+          [
+            [
+              "completed(krish, cse20)",
+              []
+            ]
+          ]
+        ],
+        [
+          "course(cse101)",
+          []
+        ],
+        [
+          "not completed(krish, cse101)",
+          []
+        ],
+        [
+          "not missing_prereq(krish, cse101, _)",
+          []
+        ]
+      ]
+    ]
+  },
+  {
+    "question": "Does CSE 130 eventually require CSE 20?",
+    "path": [
+      "retrieve",
+      "judge",
+      "formulate",
+      "check",
+      "reason"
+    ],
+    "reasoning": "To check if cse130 eventually requires cse20, we use the recursive 'requires' rule. The base case 'requires(C, P) :- prereq(C, P)' gives prereq(cse130, cse101). The recursive case checks 'prereq(cse130, X), requires(X, cse20)'. However, looking at the facts, cse130 only has prereq cse101, and cse101 has no prerequisites. Therefore, requires(cse130, cse20) will evaluate to false in Prolog.",
+    "tries": [
+      [
+        "requires(cse130, cse20)",
+        null
+      ]
+    ],
+    "result": true,
+    "trace": [
+      "requires(cse130, cse20)",
+      [
+        [
+          "prereq(cse130, cse101)",
+          []
+        ],
+        [
+          "requires(cse101, cse20)",
+          [
+            [
+              "prereq(cse101, cse30)",
+              []
+            ],
+            [
+              "requires(cse30, cse20)",
+              [
+                [
+                  "prereq(cse30, cse20)",
+                  []
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "question": "Does CSE 20 require CSE 130?",
+    "path": [
+      "retrieve",
+      "judge",
+      "formulate",
+      "check",
+      "reason"
+    ],
+    "reasoning": "To determine if cse20 requires cse130, we check the 'requires' rule based on 'prereq'. Looking at the facts, there is no path of prerequisites from cse20 to cse130. We can evaluate the goal requires(cse20, cse130).",
+    "tries": [
+      [
+        "requires(cse20, cse130)",
+        null
+      ]
+    ],
+    "result": false,
+    "trace": [
+      "could not prove requires(cse20, cse130)",
+      "  rule failed at: prereq(cse20, cse130)",
+      "  rule failed at: prereq(cse20, _)"
+    ]
+  },
+  {
+    "question": "Is Maya missing CSE 12 for CSE 101?",
+    "path": [
+      "retrieve",
+      "judge",
+      "formulate",
+      "check",
+      "reason"
+    ],
+    "reasoning": "To determine if Maya is missing CSE 12 as a prerequisite for CSE 101, we use the missing_prereq predicate defined in the context: missing_prereq(S, C, P). Substituting the names in lowercase, we get missing_prereq(maya, cse101, cse12).",
+    "tries": [
+      [
+        "missing_prereq(maya, cse101, cse12)",
+        null
+      ]
+    ],
+    "result": true,
+    "trace": [
+      "missing_prereq(maya, cse101, cse12)",
+      [
+        [
+          "prereq(cse101, cse12)",
+          []
+        ],
+        [
+          "not completed(maya, cse12)",
+          []
+        ]
+      ]
+    ]
+  },
+  {
+    "question": "Has Maya completed CSE 12?",
+    "path": [
+      "retrieve",
+      "judge",
+      "formulate",
+      "check",
+      "reason"
+    ],
+    "reasoning": "To check if maya has completed cse12, we can directly evaluate the predicate completed(maya, cse12) against the given facts in the context.",
+    "tries": [
+      [
+        "completed(maya, cse12)",
+        null
+      ]
+    ],
+    "result": false,
+    "trace": [
+      "could not prove completed(maya, cse12)",
+      "  no matching fact"
+    ]
+  },
+  {
+    "question": "Is CSE 16 an intro course with no prerequisites?",
+    "path": [
+      "retrieve",
+      "judge",
+      "formulate",
+      "check",
+      "reason"
+    ],
+    "reasoning": "The question asks if cse16 is an intro course, which is defined by the rule intro_course(C) :- course(C), \\+ prereq(C, P). We can check if intro_course(cse16) holds based on the facts course(cse16) and the absence of any prereq for cse16.",
+    "tries": [
+      [
+        "intro_course(cse16)",
+        null
+      ]
+    ],
+    "result": true,
+    "trace": [
+      "intro_course(cse16)",
+      [
+        [
+          "course(cse16)",
+          []
+        ],
+        [
+          "not prereq(cse16, _)",
+          []
+        ]
+      ]
+    ]
+  },
+  {
+    "question": "Is CSE 101 an intro course?",
+    "path": [
+      "retrieve",
+      "judge",
+      "formulate",
+      "check",
+      "reason"
+    ],
+    "reasoning": "The question asks if cse101 is an intro course. According to the context, intro_course(C) is defined as course(C) and not having any prerequisites. We can directly query intro_course(cse101).",
+    "tries": [
+      [
+        "intro_course(cse101)",
+        null
+      ]
+    ],
+    "result": false,
+    "trace": [
+      "could not prove intro_course(cse101)",
+      "  rule failed at: not prereq(cse101, _)"
+    ]
+  },
+  {
+    "question": "Can Maya take CSE 101?",
+    "path": [
+      "retrieve",
+      "judge",
+      "formulate",
+      "check",
+      "reason"
+    ],
+    "reasoning": "To determine if Maya can take CSE 101, we use the `can_take(S, C)` rule with S = maya and C = cse101.",
+    "tries": [
+      [
+        "can_take(maya, cse101)",
+        null
+      ]
+    ],
+    "result": false,
+    "trace": [
+      "could not prove can_take(maya, cse101)",
+      "  rule failed at: not missing_prereq(maya, cse101, _)"
+    ]
+  }
+]

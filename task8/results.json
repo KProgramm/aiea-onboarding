@@ -1,0 +1,238 @@
+[
+  {
+    "goal": "can_take(maya, cse30)",
+    "result": true,
+    "trace": [
+      "can_take(maya, cse30)",
+      [
+        [
+          "student(maya)",
+          [
+            [
+              "completed(maya, cse20)",
+              []
+            ]
+          ]
+        ],
+        [
+          "course(cse30)",
+          []
+        ],
+        [
+          "not completed(maya, cse30)",
+          []
+        ],
+        [
+          "not missing_prereq(maya, cse30, _)",
+          []
+        ]
+      ]
+    ],
+    "tries": [
+      [
+        "can_take(maya, cse30)",
+        null
+      ]
+    ],
+    "question": "Can Maya take CSE 30 right now?"
+  },
+  {
+    "goal": "can_take(krish, cse120)",
+    "result": false,
+    "trace": [
+      "could not prove can_take(krish, cse120)",
+      "  rule failed at: not missing_prereq(krish, cse120, _)"
+    ],
+    "tries": [
+      [
+        "can_take(krish, cse120)",
+        null
+      ]
+    ],
+    "question": "Can Krish take CSE 120?"
+  },
+  {
+    "goal": "can_take(krish, cse101)",
+    "result": true,
+    "trace": [
+      "can_take(krish, cse101)",
+      [
+        [
+          "student(krish)",
+          [
+            [
+              "completed(krish, cse20)",
+              []
+            ]
+          ]
+        ],
+        [
+          "course(cse101)",
+          []
+        ],
+        [
+          "not completed(krish, cse101)",
+          []
+        ],
+        [
+          "not missing_prereq(krish, cse101, _)",
+          []
+        ]
+      ]
+    ],
+    "tries": [
+      [
+        "can_take(krish, cse101)",
+        null
+      ]
+    ],
+    "question": "Can Krish take CSE 101?"
+  },
+  {
+    "goal": "requires(cse130, cse20)",
+    "result": true,
+    "trace": [
+      "requires(cse130, cse20)",
+      [
+        [
+          "prereq(cse130, cse101)",
+          []
+        ],
+        [
+          "requires(cse101, cse20)",
+          [
+            [
+              "prereq(cse101, cse30)",
+              []
+            ],
+            [
+              "requires(cse30, cse20)",
+              [
+                [
+                  "prereq(cse30, cse20)",
+                  []
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ],
+    "tries": [
+      [
+        "requires(cse130, cse20)",
+        null
+      ]
+    ],
+    "question": "Does CSE 130 eventually require CSE 20?"
+  },
+  {
+    "goal": "requires(cse20, cse130)",
+    "result": false,
+    "trace": [
+      "could not prove requires(cse20, cse130)",
+      "  rule failed at: prereq(cse20, cse130)",
+      "  rule failed at: prereq(cse20, _)"
+    ],
+    "tries": [
+      [
+        "requires(cse20, cse130)",
+        null
+      ]
+    ],
+    "question": "Does CSE 20 require CSE 130?"
+  },
+  {
+    "goal": "missing_prereq(maya, cse101, cse12)",
+    "result": true,
+    "trace": [
+      "missing_prereq(maya, cse101, cse12)",
+      [
+        [
+          "prereq(cse101, cse12)",
+          []
+        ],
+        [
+          "not completed(maya, cse12)",
+          []
+        ]
+      ]
+    ],
+    "tries": [
+      [
+        "missing_prereq(maya, cse101, cse12)",
+        null
+      ]
+    ],
+    "question": "Is Maya missing CSE 12 for CSE 101?"
+  },
+  {
+    "goal": "completed(maya, cse12)",
+    "result": false,
+    "trace": [
+      "could not prove completed(maya, cse12)",
+      "  no matching fact"
+    ],
+    "tries": [
+      [
+        "completed(maya, cse12)",
+        null
+      ]
+    ],
+    "question": "Has Maya completed CSE 12?"
+  },
+  {
+    "goal": "intro_course(cse16)",
+    "result": true,
+    "trace": [
+      "intro_course(cse16)",
+      [
+        [
+          "course(cse16)",
+          []
+        ],
+        [
+          "not prereq(cse16, _)",
+          []
+        ]
+      ]
+    ],
+    "tries": [
+      [
+        "intro_course(cse16)",
+        null
+      ]
+    ],
+    "question": "Is CSE 16 an intro course with no prerequisites?"
+  },
+  {
+    "goal": "intro_course(cse101)",
+    "result": false,
+    "trace": [
+      "could not prove intro_course(cse101)",
+      "  rule failed at: not prereq(cse101, _)"
+    ],
+    "tries": [
+      [
+        "intro_course(cse101)",
+        null
+      ]
+    ],
+    "question": "Is CSE 101 an intro course?"
+  },
+  {
+    "goal": "can_take(maya, cse101)",
+    "result": false,
+    "trace": [
+      "could not prove can_take(maya, cse101)",
+      "  rule failed at: not missing_prereq(maya, cse101, _)"
+    ],
+    "tries": [
+      [
+        "can_take(maya, cse101)",
+        null
+      ]
+    ],
+    "question": "Can Maya take CSE 101?"
+  }
+]
